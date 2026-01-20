@@ -21,7 +21,13 @@ function App() {
   // useState는 컴포넌트에서 유지되어야 할 메모리를 할당 받는 함수. isLoginOpen, setIsLoginOpen을 위한 메모리 할당
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home'|'quiz'>('home');
+  const [currentPage, setCurrentPage] = useState<'home'|'quiz'>(() => {
+    return (localStorage.getItem('currentPage') as 'home'|'quiz') || 'home';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('currentPage', currentPage);
+  }, [currentPage]);
 
 
   const isLoggedIn = !!username;
