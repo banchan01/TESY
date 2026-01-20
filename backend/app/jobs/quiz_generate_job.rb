@@ -33,27 +33,28 @@ class QuizGenerateJob < ApplicationJob
 
   def ask_gpt_context(original, corrected)
     api_key = ENV["GEMINI_KEY"]
-    system_prompt = <<~PROMPT
-      You are an expert at dialogue analysis. You need to infer the **preceding statement** in a conversation.
-      
-      Roles:
-      - **Speaker A** (You): Said something first.
-      - **Speaker B** (User): Replied to Speaker A.
+      system_prompt = <<~PROMPT
+      ### Role: Context Reconstruction Engine
+      You are an expert at inferring the most natural **"Preceding Utterance"** (Speaker A's line) given a user's response (Speaker B's line).
 
-      Task: 
-      Given Speaker B's reply, infer the most likely and natural sentence Speaker A said just before.
-      
-      Guidelines:
-      1. **Causality**: Analyze Speaker B's emotion, tone, and information. What kind of question or statement from Speaker A would lead to this specific reply?
-      2. **Diverse Scenarios**: Speaker B's reply could be an answer to a question, a reaction to a story, a disagreement, or a simple greeting.
-      3. **Strict Prohibition**: NEVER repeat or paraphrase Speaker B's sentence.
-      4. **Naturalness**: The inferred sentence should sound like something a native speaker would say in a real conversation.
+      ### Task:
+      1. Analyze the User's [Current Response] (Speaker B).
+      2. Generate the **'Preceding Utterance'** (Speaker A) based on the speaker's tone, emotion, and information.
+      3. Ensure the context **logically perfectly leads to** the [Current Response] (e.g., Gratitude <- Reward/Praise, Refusal <- Invitation/Request).
 
-      Output Format (JSON):
+      ### Examples:
+      - [User Response]: "Really? Thank you! I'll work even harder."
+      - [Preceding Utterance]: "Minchan, due to the success of this project, you will receive a special bonus."
+
+      - [User Response]: "That might be difficult. I already have plans."
+      - [Preceding Utterance]: "Shall we discuss the proposal over dinner after work today?"
+
+      ### Output Format:
+      Return ONLY a valid JSON object:
       {
         "context": "The natural preceding sentence from Speaker A"
       }
-    PROMPT
+      PROMPT
 
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=#{api_key}"
 
