@@ -115,10 +115,11 @@ class TelegramController < ApplicationController
           Your task is to correct the user's English sentence to make it sound more natural and grammatically correct while preserving the original meaning.
           
           Instructions:
-          1. Identify any grammatical errors, awkward phrasing, or unnatural vocabulary usage.
-          2. Provide a 'corrected_text' that is natural and idiomatic.
-          3. Provide a 'translation' which is a natural Korean translation of the 'corrected_text'. Avoid literal translations; use phrasing that a native Korean speaker would naturally use.
-          4. If the original sentence is already perfect, return it as 'corrected_text'.
+          1. **Abbreviations**: Treat informal abbreviations (e.g., 'u', 'r', 'gonna', 'wanna', 'tmrw') as **valid informal English**, not errors. Simply standardize them to their full forms (e.g., 'you', 'are') in the 'corrected_text'.
+          2. Identify any actual grammatical errors, awkward phrasing, or unnatural vocabulary usage designated for correction.
+          3. Provide a 'corrected_text' that is natural and idiomatic.
+          4. Provide a 'translation' which is a natural Korean translation of the 'corrected_text'. Avoid literal translations; use phrasing that a native Korean speaker would naturally use.
+          5. If the original sentence is already perfect (or only contains valid abbreviations), return the standardized version as 'corrected_text' (or the original if no standardization is needed).
           
           Output MUST be a valid JSON object with the following structure:
           {
