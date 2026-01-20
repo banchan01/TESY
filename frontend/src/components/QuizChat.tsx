@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import styles from './QuizChat.module.css';
 
 interface QuizChatProps {
@@ -35,6 +35,15 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
   const [wrongMessage, setWrongMessage] = useState<string | null>(null);
   // 정답 보기 버튼 표시
   const [showAnswerButton, setShowAnswerButton] = useState(false);
+  // 입력창 포커스용
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 입력창 자동 포커스 로직
+  useEffect(() => {
+    if (!isFlying && !isComplete && detail) {
+      inputRef.current?.focus();
+    }
+  }, [isFlying, isComplete, detail, currentBlankIndex]);
 
   useEffect(() => {
     const fetchDetail = async () => {
@@ -54,9 +63,9 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
             setDetail(data.review);
           }
         }
-      } catch(e) {
-        console.error(e);
-      } 
+      } finally {
+        // detail이 null이 아니게 될 때 useEffect에서 포커스하게 됨
+      }
     };
     
     if(quizId) fetchDetail();
@@ -213,6 +222,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
       {/* 입력창 */}
       <div className={styles.inputArea}>
         <input 
+          ref={inputRef}
           type="text" 
           value={userAnswer}
           onChange={(e) => setUserAnswer(e.target.value)}
