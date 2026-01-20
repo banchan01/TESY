@@ -54,7 +54,7 @@ function Quiz_page() {
           <QuizChat quizId ={selectedQuizId}/>
         ) : (
           <div className={styles.placeholder}>
-            <p>좌측 목록에서 문제를 선택해주세요.</p>
+            <p>Select a chat from the list to start!</p>
           </div>
         )}
       </div>
