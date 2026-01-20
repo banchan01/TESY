@@ -12,6 +12,8 @@ interface QuizDetail {
   category: string;
   quiz_text: string;
   quiz_answer: string[];
+  answer_translation: string;
+  explanation: string;
 }
 
 const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
@@ -91,16 +93,13 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
       setIsFlying(false);
       setWrongMessage(null);
       
-      // 정답 검사
-      if (currentBlankIndex + 1 >= detail.quiz_answer.length) {
-        const allCorrect = detail.quiz_answer.every((answer, idx) => 
-          newFilledAnswers[idx]?.toLowerCase() === answer.toLowerCase()
-        );
-        
-        if (allCorrect) {
-          setIsComplete(true);
-          setTimeout(() => setShowCorrected(true), 500);
-        }
+      // 실제 텍스트 내의 빈칸 개수 계산
+      const totalBlanks = (detail.quiz_text.match(/____+/g) || []).length;
+      
+      // 모든 빈칸이 채워졌는지 검사
+      if (currentBlankIndex + 1 >= totalBlanks) {
+        setIsComplete(true);
+        setTimeout(() => setShowCorrected(true), 500);
       } else {
         setCurrentBlankIndex(currentBlankIndex + 1);
       }
@@ -125,19 +124,22 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
     let text = detail.quiz_text;
     let blankCount = 0;
     
-    return text.split(/(_+)/).map((part, idx) => {
-      if (part.match(/^_+$/)) {
+    return text.split(/(____+)/).map((part, idx) => {
+      if (part.match(/^____+$/)) {
         const answer = filledAnswers[blankCount];
         const isCurrentBlank = blankCount === currentBlankIndex;
         blankCount++;
         
         return (
-          <span 
-            key={idx} 
-            className={`${styles.blank} ${answer ? styles.filled : ''} ${isCurrentBlank ? styles.currentBlank : ''}`}
-          >
-            {answer || '______'}
-          </span>
+          <React.Fragment key={idx}>
+            [
+            <span 
+              className={`${styles.blank} ${answer ? styles.filled : ''} ${isCurrentBlank ? styles.currentBlank : ''}`}
+            >
+              {answer || '\u00A0'}
+            </span>
+            ]
+          </React.Fragment>
         );
       }
       return <span key={idx}>{part}</span>;
@@ -152,7 +154,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
         
         {/* 상대 메세지 */}
         <div className={styles.contextMsg}>
-          <div className={styles.contextLabel}>Context</div>
+          <div className={styles.contextLabel}>TESY</div>
           {detail.context_message}
         </div>
 
@@ -166,7 +168,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
         {showCorrected && (
           <div className={`${styles.correctedMsg} ${styles.fadeIn}`}>
             <div className={styles.correctedLabel}>✓ Corrected</div>
-            {detail.corrected_text}
+            <div className={styles.correctedText}>{detail.corrected_text}</div>
           </div>
         )}
 
@@ -177,9 +179,23 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
             <div className={styles.quizText}>
               {renderQuizText()}
             </div>
+            {detail.answer_translation && (
+              <div className={styles.quizTranslation}>
+                {detail.answer_translation}
+              </div>
+            )}
           </div>
         )}
 
+        {/* AI 설명 (학습 가이드) - 퀴즈 완료 후 표시 */}
+        {isComplete && detail.explanation && (
+          <div className={`${styles.explanationMsg} ${styles.fadeIn}`}>
+            <div className={styles.explanationLabel}>💡 Tutor's Note</div>
+            <div className={styles.explanationText}>
+              {detail.explanation}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 오답 메시지, 정답 보기 버튼 */}
