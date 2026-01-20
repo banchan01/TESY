@@ -14,7 +14,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_110919) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "review_contents", force: :cascade do |t|
+  create_table "quiz_contents", force: :cascade do |t|
+    t.text "answer_translation"
     t.string "category"
     t.text "context_message"
     t.text "corrected_text"
@@ -24,7 +25,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_110919) do
     t.text "quiz_text"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
-    t.index ["user_id"], name: "index_review_contents_on_user_id"
+    t.index ["user_id"], name: "index_quiz_contents_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -38,5 +39,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_110919) do
     t.string "username"
   end
 
-  add_foreign_key "review_contents", "users"
+  add_foreign_key "quiz_contents", "users"
 end
