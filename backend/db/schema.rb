@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_18_110919) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_20_122856) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_110919) do
     t.text "context_message"
     t.text "corrected_text"
     t.datetime "created_at", null: false
+    t.text "explanation"
     t.text "original_text"
     t.string "quiz_answer", default: [], array: true
     t.text "quiz_text"

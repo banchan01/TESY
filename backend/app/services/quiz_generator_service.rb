@@ -39,28 +39,31 @@ class QuizGeneratorService
       You are an expert English tutor creating a fill-in-the-blank quiz for a student.
       
       Compare the User's Original (incorrect) sentence and the Corrected sentence.
-      Identify the most critical errors based on these three criteria:
-      1. **Vocabulary**: The user used a wrong word, and the corrected word is more precise in this context.
-      2. **Expression**: The user's phrasing was unnatural (e.g., Konglish or awkward idiom), and the corrected version is more natural.
-      3. **Grammar**: The user made a grammatical mistake (tense, preposition, article, etc.).
+      Identify the most critical errors based on Vocabulary, Expression, or Grammar.
 
       **Task**:
       - Create a `quiz_text` based on the **CORRECTED** sentence.
-      - Replace the key word(s) or phrase(s) that correct the user's error with `[____]`.
-      - You can create one or multiple blanks if necessary, but focus on the most important learning points.
+      - Replace the key word(s) or phrase(s) with `____` (exactly four underscores).
+      - You can create one or multiple blanks if necessary.
+      - **CRITICAL**: The number of `____` in `quiz_text` MUST EXACTLY MATCH the number of items in the `answers` array.
       - Provide the `answers` for the blanks in order.
       - Identify the primary `type` of error (Vocabulary, Expression, or Grammar).
+      - **Explanation**: Provide an **ULTRA-CONCISE** one-sentence explanation in **KOREAN**. It should satisfy the following:
+          - Style: Friendly teacher-to-student tone (e.g., "~할 때는 ~라고 쓰는 게 더 자연스러워요").
+          - Length: Strictly **ONE sentence**.
+          - Content: Focus on the most practical takeaway for the user.
 
       **Constraints**:
-      - **Ignore Minor Errors**: Do NOT create a quiz for simple typos, capitalization changes, or punctuation differences. Focus ONLY on significant improvements in vocabulary, expression, or grammar.
-      - If the only differences are minor (e.g., lowercase vs uppercase, missing period), return the corrected sentence as `quiz_text` without any blanks (answers array will be empty).
+      - Focus ONLY on significant improvements.
+      - Do not include brackets like `[____]`. Just use `____`.
 
       **Output Format**:
       Return ONLY a valid JSON object:
       {
-        "quiz_text": "The sentence with [____] blanks.",
+        "quiz_text": "The sentence with ____ blanks.",
         "answers": ["answer1", "answer2"],
-        "type": "Vocabulary"
+        "type": "Grammar",
+        "explanation": "~할 때는 ~라고 표현하는 게 더 자연스러워요!"
       }
     HEREDOC
   end
@@ -75,11 +78,24 @@ class QuizGeneratorService
       return fallback_result unless content
 
       result = JSON.parse(content)
+      quiz_text = result["quiz_text"] || ""
+      # [____] 형태가 오면 ____로 치환 (브라켓 제거)
+      quiz_text = quiz_text.gsub(/\[(____+)\]/, '\1')
       
+      answers = result["answers"] || []
+      
+      # 빈칸 개수와 정답 개수 검증
+      blank_count = quiz_text.scan(/____+/).size
+      if blank_count != answers.size
+        Rails.logger.warn("QuizGeneratorService: Blank count mismatch. Blanks: #{blank_count}, Answers: #{answers.size}")
+        return fallback_result
+      end
+
       {
-        quiz_text: result["quiz_text"],
-        answers: result["answers"],
-        type: result["type"]
+        quiz_text: quiz_text,
+        answers: answers,
+        type: result["type"] || "Correction",
+        explanation: result["explanation"]
       }
     rescue JSON::ParserError, StandardError => e
       Rails.logger.error("QuizGeneratorService Error: #{e.message}")

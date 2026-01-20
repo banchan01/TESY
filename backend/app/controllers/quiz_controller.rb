@@ -14,7 +14,7 @@ class QuizController < ApplicationController
   
   # 해당 문제의 세부사항 로드 api
   def quiz_detail_req
-    review = QuizContent.select(:original_text, :corrected_text, :context_message, :category, :quiz_text, :quiz_answer)
+    review = QuizContent.select(:original_text, :corrected_text, :context_message, :category, :quiz_text, :quiz_answer, :answer_translation, :explanation)
                           .find_by(id: params[:id])
     
     if review

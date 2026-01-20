@@ -22,7 +22,8 @@ class QuizGenerateJob < ApplicationJob
       context_message: context_message,
       category: quiz_result[:type] || "Grammar",
       quiz_text: quiz_result[:quiz_text],
-      quiz_answer: quiz_result[:answers]
+      quiz_answer: quiz_result[:answers],
+      explanation: quiz_result[:explanation]
     )
     
     puts "분석 완료 - 문맥: #{context_message} / 카테고리: #{quiz_result[:type]} / 퀴즈: #{quiz_result[:quiz_text]}"
