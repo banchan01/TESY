@@ -9,7 +9,9 @@ class TelegramController < ApplicationController
 
             actual_query = user_text.delete_suffix("/help").strip
 
-            ai_response = ask_gpt(actual_query)
+            gpt_data = ask_gpt(actual_query)
+            ai_response = gpt_data[:corrected_text]
+            translation = gpt_data[:translation]
 
             # 결과 ID 생성
             result_id = Time.now.to_i.to_s
@@ -17,7 +19,8 @@ class TelegramController < ApplicationController
             # 캐시에 분석할 대상 저장
             cache_data = {
                 original_text: actual_query,
-                corrected_text: ai_response
+                corrected_text: ai_response,
+                translation: translation
             }
             Rails.cache.write("inline_result:#{result_id}", cache_data, expires_in: 1.hour)
 
@@ -25,7 +28,7 @@ class TelegramController < ApplicationController
                 type: "article",
                 id: result_id,
                 title: "✨ 교정된 문장 보내기",
-                description: ai_response,
+                description: "#{ai_response}\n(#{translation})",
                 input_message_content: {
                     message_text: ai_response
                 }
@@ -77,7 +80,7 @@ class TelegramController < ApplicationController
         result_id = result[:result_id]
         telegram_username = result[:from][:username]
         
-        # 캐시에서 original_text, corrected_text 가져오기
+        # 캐시에서 original_text, corrected_text, answer_translation 가져오기
         cache_data = Rails.cache.read("inline_result:#{result_id}")
         
         unless cache_data
@@ -89,10 +92,11 @@ class TelegramController < ApplicationController
         user = User.find_by(telegram_username: telegram_username)
 
         if user
-            review = ReviewContent.create(
+            review = QuizContent.create(
                 user: user,
                 original_text: cache_data[:original_text],
-                corrected_text: cache_data[:corrected_text]
+                corrected_text: cache_data[:corrected_text],
+                answer_translation: cache_data[:translation]
             )
 
             # 비동기 백그라운드 작업 실행
@@ -105,29 +109,55 @@ class TelegramController < ApplicationController
     public
 
     def ask_gpt(text)
-        api_key = ENV["GPT_KEY"]
-        response = HTTParty.post("https://api.openai.com/v1/chat/completions",
-            headers: {
-                "Content-Type" => "application/json",
-                "Authorization" => "Bearer #{api_key}"
-            },
+        api_key = ENV["GEMINI_KEY"]
+        system_prompt = <<~PROMPT
+          You are a professional English teacher.
+          Your task is to correct the user's English sentence to make it sound more natural and grammatically correct while preserving the original meaning.
+          
+          Instructions:
+          1. Identify any grammatical errors, awkward phrasing, or unnatural vocabulary usage.
+          2. Provide a 'corrected_text' that is natural and idiomatic.
+          3. Provide a 'translation' which is a natural Korean translation of the 'corrected_text'. Avoid literal translations; use phrasing that a native Korean speaker would naturally use.
+          4. If the original sentence is already perfect, return it as 'corrected_text'.
+          
+          Output MUST be a valid JSON object with the following structure:
+          {
+            "corrected_text": "The corrected English sentence",
+            "translation": "자연스러운 한국어 해석"
+          }
+        PROMPT
+
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=#{api_key}"
+        
+        response = HTTParty.post(url,
+            headers: { "Content-Type" => "application/json" },
             body: {
-                model: "gpt-5-nano",
-                messages: [
-                    { role: "system", content: "문법적으로 혹은 문맥 상 어색한 표현이 있으면 고쳐. 다른 말 하지말고 고친 문장만 출력해" },
-                    { role: "user", content: text }
-                ]
-                }.to_json
+                contents: [{
+                    parts: [{ text: "#{system_prompt}\n\nUser input: #{text}" }]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            }.to_json
         )
 
-        puts "======= OpenAI 응답 로그 ======="
+        puts "======= Gemini 응답 로그 ======="
         p "HTTP 상태 코드: #{response.code}"
 
-        ai_content = response.dig("choices", 0, "message", "content")
-        puts "최종 추출된 문장: #{ai_content}"
+        content = response.dig("candidates", 0, "content", "parts", 0, "text")
+        puts "추출된 JSON: #{content}"
         puts "==============================="
 
-        ai_content || "죄송해요, 답변을 생성하지 못했어요."
+        begin
+            data = JSON.parse(content || "{}")
+            {
+                corrected_text: data["corrected_text"] || text,
+                translation: data["translation"] || ""
+            }
+        rescue => e
+            puts "JSON 파싱 에러: #{e.message}"
+            { corrected_text: text, translation: "" }
+        end
     end
 
     def send_telegram_message(chat_id, text)
