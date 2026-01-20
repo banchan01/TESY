@@ -9,7 +9,7 @@ export default function Home({ onStartClick }: HomeProps) {
     <div className={styles.container}>
       <div className={styles.hero}>
         <h1>Welcome to TESY</h1>
-        <p className={styles.subtitle}>Your AI-powered English learning companion</p>
+        <p className={styles.subtitle}>AI-powered English learning service</p>
         
         {onStartClick && (
           <button 
