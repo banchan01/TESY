@@ -34,17 +34,41 @@ class TelegramController < ApplicationController
 
     def handle_auth_verification(msg)
         auth_code = msg[:text].split(" ").last
-        telegram_username = "#{msg[:from][:username]}"
         telegram_id = msg[:from][:id]
+        incoming_username = msg[:from][:username]
 
-        user = User.find_by(telegram_username: telegram_username, auth_code: auth_code)
-
-        if user
-            user.update(is_verified: true)
-            send_telegram_message(telegram_id, "인증 성공! 사이트로 돌아가 회원가입을 완료하세요!")
-        else
-            send_telegram_message(telegram_id, "정보가 일치하지 않습니다.")
+        if incoming_username.nil?
+            send_telegram_message(telegram_id, "텔레그램 Username이 설정되어 있지 않습니다. 설정 후 다시 시도해주세요.")
+            return
         end
+
+        # auth Code로 username 조회
+        pending_username = Rails.cache.read("signup_auth_code:#{auth_code}")
+
+        unless pending_username
+            send_telegram_message(telegram_id, "유효하지 않은 코드입니다.")
+            return
+        end
+
+        # Username으로 가입 대기 정보 조회
+        user_data = Rails.cache.read("signup_pending_user:#{pending_username}")
+
+        unless user_data
+            send_telegram_message(telegram_id, "유저 정보를 찾을 수 없습니다.")
+            return
+        end
+
+        # 텔레그램 아이디 일치 여부 확인
+        if user_data[:telegram_username] != incoming_username
+            send_telegram_message(telegram_id, "텔레그램 ID가 일치하지 않습니다.")
+            return
+        end
+
+        # Redis 인증 완료 처리 업데이트
+        user_data[:is_verified] = true
+        Rails.cache.write("signup_pending_user:#{pending_username}", user_data, expires_in: 5.minutes)
+
+        send_telegram_message(telegram_id, "인증 성공! 사이트로 돌아가 회원가입 버튼을 5분안에 눌러주세요!")
     end
 
     def handle_chosen_result(result)
