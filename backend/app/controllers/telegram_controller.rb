@@ -68,7 +68,7 @@ class TelegramController < ApplicationController
         user_data[:is_verified] = true
         Rails.cache.write("signup_pending_user:#{pending_username}", user_data, expires_in: 5.minutes)
 
-        send_telegram_message(telegram_id, "인증 성공! 사이트로 돌아가 회원가입 버튼을 5분안에 눌러주세요!")
+        send_telegram_message(telegram_id, "인증 성공! 사이트로 돌아가 회원가입을 완료하세요!")
     end
 
     def handle_chosen_result(result)
