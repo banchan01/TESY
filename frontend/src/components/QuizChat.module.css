@@ -27,7 +27,6 @@
   border-radius: 10px;
 }
 
-/* Shared Bubble Styles */
 .contextMsg, .userMsg, .quizMsg, .correctedMsg {
   max-width: 85%;
   padding: 1.2rem 1.5rem;
@@ -39,7 +38,6 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* 1. Context (Partner's message) - Left */
 .contextMsg {
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.8);
@@ -66,7 +64,6 @@
   font-size: 0.9rem;
 }
 
-/* 2. User Origin Message (Was Your Sentence) - Right */
 .userMsg {
   align-self: flex-end;
   background: rgba(79, 70, 229, 0.15);
@@ -94,7 +91,6 @@
   font-size: 0.9rem;
 }
 
-/* 3. Quiz Challenge - RIGHT (Now it's user's task) */
 .quizMsg {
   align-self: flex-end;
   background: rgba(255, 255, 255, 0.9);
@@ -139,7 +135,6 @@
   font-weight: 400;
 }
 
-/* 4. Corrected Message - Right */
 .correctedMsg {
   align-self: flex-end;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -174,7 +169,6 @@
   display: none;
 }
 
-/* Input Area */
 .inputArea {
   padding: 1.25rem 1.5rem;
   background: rgba(255, 255, 255, 0.8);
@@ -234,7 +228,6 @@
   background: #10b981;
 }
 
-/* Blanks */
 .blank {
   display: inline-block;
   min-width: 60px;
@@ -259,7 +252,6 @@
   animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Animations */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
@@ -306,7 +298,6 @@
   to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
-/* AI Explanation (Tutor's Note) */
 .explanationMsg {
   align-self: stretch;
   background: rgba(239, 246, 255, 0.9);
