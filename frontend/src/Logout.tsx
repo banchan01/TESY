@@ -14,7 +14,6 @@ const useLogout = () => {
 
             if (response.ok) {
                 dispatch(logoutUser());
-                alert(data.message || "로그아웃 되었습니다.");
             } else {
                 alert(data.error || "로그아웃 실패");
             }

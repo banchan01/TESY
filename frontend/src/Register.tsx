@@ -78,7 +78,6 @@ function Register({ offModal }: RegisterProps) {
             });
             setErrors(newErrors);
         }
-        alert(`입력 내용을 확인해주세요.`);
       }
     } catch (error) {
       console.error("통신 에러:", error);
@@ -124,11 +123,11 @@ function Register({ offModal }: RegisterProps) {
         <input className={styles.input} type="password" placeholder="Confirm Password" onChange={(e) => recheckPassword(e.target.value)} />
         {errors.password_confirmation && <div className={styles.error}>{errors.password_confirmation.join(', ')}</div>}
         
-        <input className={styles.input} placeholder="Telegram ID (without @)" onChange={(e) => setTelegram_username(e.target.value)} />
+        <input className={styles.input} placeholder="Telegram Username (without @)" onChange={(e) => setTelegram_username(e.target.value)} />
         {errors.telegram_username && <div className={styles.error}>{errors.telegram_username.join(', ')}</div>}
       </div>
 
-      <button className={styles.authReqBtn} onClick={auth_code_req}>Request Auth Code</button>
+      <button className={styles.authReqBtn} onClick={auth_code_req}><strong>Request Auth Code</strong></button>
 
       {authCode && (
         <div className={styles.authCodeBox}>

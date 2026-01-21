@@ -28,7 +28,6 @@ function Login({ offModal }: LoginProps) {
 
       if (response.ok) {
         dispatch(loginUser({ username: data.user, telegram_username: data.telegram_username }));
-        alert("로그인 성공!");
         setUsername("");
         setPassword("");
         offModal();
