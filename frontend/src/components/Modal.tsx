@@ -19,7 +19,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
           onClick={onClose}
           className={styles.closeButton}
         >
-          X
+          x
         </button>
         {children}
       </div>
