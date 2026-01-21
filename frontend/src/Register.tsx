@@ -26,7 +26,6 @@ function Register({ offModal }: RegisterProps) {
           if (data.is_verified) {
             setIsVerified(true);
             clearInterval(interval);
-            alert("인증이 완료되었습니다!");
           }
         } catch (error) {
           console.error("Verification check failed", error);
@@ -59,20 +58,20 @@ function Register({ offModal }: RegisterProps) {
 
       if (response.ok) {
         setAuthCode(data.auth_code); // 서버로부터 받은 인증코드를 상태에 저장
-        alert(`${username}님, 아래 인증코드를 텔레그램 봇에게 보내주세요.`);
+        alert(`Please send the code below to @TESY2_bot.`);
       } else {
-        // 간단하게 문자열 배열로 에러를 상태에 저장합니다.
+        // 문자열 배열로 에러를 상태에 저장합니다.
         if (data.errors) {
             const newErrors: { [key: string]: string[] } = {};
             data.errors.forEach((error: string) => {
-                if (error.toLowerCase().includes('username')) {
+                if (error.toLowerCase().includes('telegram')) {
+                    newErrors.telegram_username = [...(newErrors.telegram_username || []), error];
+                } else if (error.toLowerCase().includes('username')) {
                     newErrors.username = [...(newErrors.username || []), error];
                 } else if (error.toLowerCase().includes('password confirmation')) {
                     newErrors.password_confirmation = [...(newErrors.password_confirmation || []), error];
                 } else if (error.toLowerCase().includes('password')) {
                     newErrors.password = [...(newErrors.password || []), error];
-                } else if (error.toLowerCase().includes('telegram')) {
-                    newErrors.telegram_username = [...(newErrors.telegram_username || []), error];
                 } else {
                     newErrors.base = [...(newErrors.base || []), error];
                 }
@@ -133,8 +132,8 @@ function Register({ offModal }: RegisterProps) {
 
       {authCode && (
         <div className={styles.authCodeBox}>
-          <p>Send this code to our Telegram Bot:</p>
-          <strong className={styles.authCode}>{authCode}</strong>
+          <p>Send this message to our <a href="https://t.me/TESY2_bot" target="_blank" rel="noopener noreferrer" style={{color: '#229ED9', textDecoration: 'underline'}}>Telegram Bot</a></p>
+          <strong className={styles.authCode}>/code {authCode}</strong>
         </div>
       )}
 
