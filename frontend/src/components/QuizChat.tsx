@@ -176,7 +176,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
         {/* 고쳐진 메세지 */}
         {showCorrected && (
           <div className={`${styles.correctedMsg} ${styles.fadeIn}`}>
-            <div className={styles.correctedLabel}>✓ Corrected</div>
+            <div className={styles.correctedLabel}>Suggestion</div>
             <div className={styles.correctedText}>{detail.corrected_text}</div>
           </div>
         )}
@@ -199,7 +199,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
         {/* AI 설명 (학습 가이드) - 퀴즈 완료 후 표시 */}
         {isComplete && detail.explanation && (
           <div className={`${styles.explanationMsg} ${styles.fadeIn}`}>
-            <div className={styles.explanationLabel}>💡 Tutor's Note</div>
+            <div className={styles.explanationLabel}>💡 TESY's Note</div>
             <div className={styles.explanationText}>
               {detail.explanation}
             </div>
