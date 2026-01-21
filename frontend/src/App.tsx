@@ -13,8 +13,8 @@ import Quiz_page from './Quiz_page.tsx';
 import styles from './App.module.css';
 
 function App() {
-  // user라는 데이터 속에서 username이라는 값만 들고와서 저장.
-  const { username } = useSelector((state: RootState) => state.user);
+  // user라는 데이터 속에서 username, telegram_username 값 들고와서 저장.
+  const { username, telegram_username } = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
   const handleLogout = useLogout();
 
@@ -42,7 +42,7 @@ function App() {
         });
         if(response.ok) {
           const data = await response.json();
-          dispatch(loginUser({username: data.username}));
+          dispatch(loginUser({username: data.username, telegram_username: data.telegram_username}));
         }
       } catch(error) {
         console.error('로그인 여부 체크 실패',error);
@@ -56,6 +56,7 @@ function App() {
       <Header 
         isLoggedIn={isLoggedIn}
         username={username}
+        telegram_username={telegram_username}
         onLoginClick={() => setIsLoginOpen(true)}
         onRegisterClick={() => setIsRegisterOpen(true)}
         onLogoutClick={handleLogout}
@@ -66,7 +67,7 @@ function App() {
          {isLoggedIn&&currentPage==='quiz' ? (
           <Quiz_page/>
          ) : (
-          <Home onStartClick={()=>isLoggedIn ? setCurrentPage('quiz') : alert("로그인이 필요한 기능입니다.") }/>
+          <Home onStartClick={()=>isLoggedIn ? setCurrentPage('quiz') : alert("Please login to access service.") }/>
          )} 
       </main>
 

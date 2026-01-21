@@ -27,7 +27,7 @@ function Login({ offModal }: LoginProps) {
       const data = await response.json();
 
       if (response.ok) {
-        dispatch(loginUser({ username: data.user }));
+        dispatch(loginUser({ username: data.user, telegram_username: data.telegram_username }));
         alert("로그인 성공!");
         setUsername("");
         setPassword("");

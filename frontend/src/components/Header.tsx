@@ -5,6 +5,7 @@ import styles from './Header.module.css';
 interface HeaderProps {
   isLoggedIn: boolean;
   username: string;
+  telegram_username: string;
   onLoginClick: () => void;
   onRegisterClick: () => void;
   onLogoutClick: () => void;
@@ -12,7 +13,7 @@ interface HeaderProps {
 }
 
 // Header는 리액트 컴포넌트 이다.
-const Header: React.FC<HeaderProps> = ({ isLoggedIn, username, onLoginClick, onRegisterClick, onLogoutClick, onHomeClick }) => {
+const Header: React.FC<HeaderProps> = ({ isLoggedIn, username, telegram_username, onLoginClick, onRegisterClick, onLogoutClick, onHomeClick }) => {
   return (
     <header className={styles.header}>
       
@@ -21,7 +22,7 @@ const Header: React.FC<HeaderProps> = ({ isLoggedIn, username, onLoginClick, onR
       <div>
         {isLoggedIn ? (
           <div className={styles.userInfo}>
-            <span>Hello, <strong>{username}</strong>!</span>
+            <span>Welcome <strong>{telegram_username ? `@${telegram_username}` : username}</strong></span>
             <button onClick={onLogoutClick}>Logout</button>
           </div>
         ) : (

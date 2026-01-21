@@ -22,9 +22,10 @@ export const userSlice = createSlice({
       state.username = action.payload.username;
       state.telegram_username = action.payload.telegram_username;
     },
-    // 4. 로그인 성공 시 데이터 채우기 (현재 백엔드에서 telegram_username 안줌)
-    loginUser: (state, action: PayloadAction<{ username: string }>) => {
+    // 4. 로그인 성공 시 데이터 채우기
+    loginUser: (state, action: PayloadAction<{ username: string; telegram_username: string }>) => {
       state.username = action.payload.username;
+      state.telegram_username = action.payload.telegram_username;
     },
     // 5. 로그아웃
     logoutUser: (state) => {

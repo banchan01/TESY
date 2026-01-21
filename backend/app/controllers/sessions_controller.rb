@@ -10,7 +10,7 @@ class SessionsController < ApplicationController
 
       if user.authenticate(params[:password])
         session[:user_id] = user.id
-        render json: { message: "로그인 성공", user: user.username }, status: :ok
+        render json: { message: "로그인 성공", user: user.username, telegram_username: user.telegram_username }, status: :ok
       else
         render json: { error: "비밀번호가 일치하지 않습니다." }, status: :unauthorized
       end
