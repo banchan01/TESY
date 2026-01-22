@@ -5,6 +5,9 @@ Rails.application.configure do
 
   # 모든 .ngrok-free.dev 서브도메인에서의 접속을 허용합니다.
   config.hosts << ".ngrok-free.dev"
+  config.hosts << "tesybot.site"
+  config.hosts << "www.tesybot.site"
+  config.hosts << "13.124.233.40"
   
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true

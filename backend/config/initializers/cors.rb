@@ -7,7 +7,7 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins "http://localhost:5173" # 리액트
+    origins "http://localhost:5173", "https://tesybot.site", "https://www.tesybot.site"
 
     resource "*",
       headers: :any,
