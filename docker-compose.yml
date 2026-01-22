@@ -18,7 +18,7 @@ services:
 
   backend:
     container_name: tesy-backend
-    image: banchani/tesy-backend:v1
+    image: banchani/tesy-backend:latest
     environment:
       RAILS_ENV: ${RAILS_ENV}
       DATABASE_HOST: ${DATABASE_HOST}
@@ -31,7 +31,7 @@ services:
 
   frontend:
     container_name: tesy-frontend
-    image: banchani/tesy-frontend:v1
+    image: banchani/tesy-frontend:latest
     ports:
       - "80:80"
       - "443:443"
