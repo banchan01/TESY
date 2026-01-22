@@ -42,12 +42,13 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
+    - TESY_DATABASE_PASSWORD
     - TELEGRAM_BOT_TOKEN
     - GPT_KEY
     - GEMINI_KEY
   clear:
     RAILS_SERVE_STATIC_FILES: true
-    DB_HOST: tesy-postgres
+    DATABASE_HOST: tesy-postgres
     REDIS_URL: redis://tesy-redis:6379/1
     SOLID_QUEUE_IN_PUMA: true
 
