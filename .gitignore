@@ -1,0 +1,13 @@
+# Environment files
+.env
+.env.*
+
+# SSH keys
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
