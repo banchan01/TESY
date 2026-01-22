@@ -16,7 +16,7 @@ function Quiz_page() {
     const fetchQuizList = async()=>{
       if (!username) return;
       try {
-        const response = await fetch(`/quiz_list?username=${username}`)
+        const response = await fetch(`/api/quiz_list?username=${username}`)
         if(response.ok) {
           const data = await response.json()
           if (data.success) {

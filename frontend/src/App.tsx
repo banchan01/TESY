@@ -37,7 +37,7 @@ function App() {
   useEffect(() => {
     const checkLoginStatus = async() => {
       try {
-        const response = await fetch('/me', {
+        const response = await fetch('/api/me', {
           credentials: 'include'
         });
         if(response.ok) {

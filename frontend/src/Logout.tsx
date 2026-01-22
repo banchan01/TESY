@@ -6,7 +6,7 @@ const useLogout = () => {
 
     const handleLogout = async () => {
         try {
-            const response = await fetch('/logout', {
+            const response = await fetch('/api/logout', {
                 method: 'DELETE',
                 credentials: 'include',
             });

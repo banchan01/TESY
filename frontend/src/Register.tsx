@@ -21,7 +21,7 @@ function Register({ offModal }: RegisterProps) {
     if (authCode && !isVerified) {
       interval = window.setInterval(async () => {
         try {
-          const response = await fetch(`/registration/status?username=${username}`);
+          const response = await fetch(`/api/registration/status?username=${username}`);
           const data = await response.json();
           if (data.is_verified) {
             setIsVerified(true);
@@ -44,7 +44,7 @@ function Register({ offModal }: RegisterProps) {
     setAuthCode(""); // 요청 시 이전 인증코드 초기화
     setIsVerified(false);
     try {
-      const response = await fetch('/registration/initiate', {
+      const response = await fetch('/api/registration/initiate', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -87,7 +87,7 @@ function Register({ offModal }: RegisterProps) {
 
   const register_req = async () => {
     try {
-      const response = await fetch('/signup',{
+      const response = await fetch('/api/signup',{
         method: 'POST',
         headers: {
           'Content-Type' : 'application/json'
