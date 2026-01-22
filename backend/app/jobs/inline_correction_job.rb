@@ -77,6 +77,7 @@ class InlineCorrectionJob < ApplicationJob
         }.to_json
     )
 
+    puts "Gemini Response: #{response.body}"
     content = response.dig("candidates", 0, "content", "parts", 0, "text")
     
     # gemini 답변 json 파싱
@@ -97,10 +98,11 @@ class InlineCorrectionJob < ApplicationJob
     token = ENV["TELEGRAM_BOT_TOKEN"]
     url = "https://api.telegram.org/bot#{token}/answerInlineQuery"
 
-    HTTParty.post(url, body: {
+    response = HTTParty.post(url, body: {
         inline_query_id: query_id,
         results: results.to_json,
         cache_time: 0
     })
+    puts "Telegram Response: #{response.body}"
   end
 end
