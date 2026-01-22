@@ -56,7 +56,7 @@ const QuizChat: React.FC<QuizChatProps> = ({ quizId }) => {
       setShowCorrected(false);
       
       try {
-        const response = await fetch(`http://localhost:3000/quiz_detail?id=${quizId}`);
+        const response = await fetch(`/quiz_detail?id=${quizId}`);
         if(response.ok) {
           const data = await response.json();
           if(data.success) {
