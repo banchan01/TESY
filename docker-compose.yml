@@ -18,8 +18,7 @@ services:
 
   backend:
     container_name: tesy-backend
-    build:
-      context: ./backend
+    image: banchani/tesy-backend:v1
     environment:
       RAILS_ENV: ${RAILS_ENV}
       DATABASE_HOST: ${DATABASE_HOST}
@@ -32,10 +31,12 @@ services:
 
   frontend:
     container_name: tesy-frontend
-    build:
-      context: ./frontend
+    image: banchani/tesy-frontend:v1
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       - backend
 
