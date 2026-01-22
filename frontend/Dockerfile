@@ -17,6 +17,9 @@ FROM nginx:stable-alpine
 # 빌드된 정적파일 nginx 폴더로 복사
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# Nginx 설정파일 복사
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 # 80번 포트로 nginx가 http 요청 받음
 EXPOSE 80
 
