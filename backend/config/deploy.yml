@@ -2,12 +2,13 @@
 service: tesy
 
 # Name of the container image (use your-user/app-name on external registries).
-image: tesy
+image: banchani/tesy
 
 # Deploy to these servers.
 servers:
+  # 내 서버주소
   web:
-    - 192.168.0.1
+    - 13.124.233.40
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -27,36 +28,28 @@ servers:
 # Where you keep your container images.
 registry:
   # Alternatives: hub.docker.com / registry.digitalocean.com / ghcr.io / ...
-  server: localhost:5555
+  server: docker.io
 
   # Needed for authenticated registries.
-  # username: your-user
+  username: banchani
 
   # Always use an access token rather than real password when possible.
-  # password:
-  #   - KAMAL_REGISTRY_PASSWORD
+  password:
+    - KAMAL_REGISTRY_PASSWORD
 
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 env:
   secret:
     - RAILS_MASTER_KEY
+    - POSTGRES_PASSWORD
+    - TELEGRAM_BOT_TOKEN
+    - GPT_KEY
+    - GEMINI_KEY
   clear:
-    # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
-    # When you start using multiple servers, you should split out job processing to a dedicated machine.
+    RAILS_SERVE_STATIC_FILES: true
+    DB_HOST: tesy-postgres
+    REDIS_URL: redis://tesy-redis:6379/1
     SOLID_QUEUE_IN_PUMA: true
-
-    # Set number of processes dedicated to Solid Queue (default: 1)
-    # JOB_CONCURRENCY: 3
-
-    # Set number of cores available to the application on each server (default: 1).
-    # WEB_CONCURRENCY: 2
-
-    # Match this to any external database server to configure Active Record correctly
-    # Use tesy-db for a db accessory server on same machine via local kamal docker network.
-    # DB_HOST: 192.168.0.2
-
-    # Log everything from Rails
-    # RAILS_LOG_LEVEL: debug
 
 # Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
 # "bin/kamal logs -r job" will tail logs from the first server in the job section.
@@ -75,6 +68,8 @@ volumes:
 # Configure the image builder.
 builder:
   arch: amd64
+  context: ..
+  dockerfile: Dockerfile
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
   # remote: ssh://docker@docker-builder-server
@@ -87,29 +82,28 @@ builder:
   #   - RAILS_MASTER_KEY
 
 # Use a different ssh user than root
-# ssh:
-#   user: app
+ssh:
+  user: ubuntu
+  keys: ["../tesy-ssh-key.pem"]
 
 # Use accessory services (secrets come from .kamal/secrets).
-# accessories:
-#   db:
-#     image: mysql:8.0
-#     host: 192.168.0.2
-#     # Change to 3306 to expose port to the world instead of just local network.
-#     port: "127.0.0.1:3306:3306"
-#     env:
-#       clear:
-#         MYSQL_ROOT_HOST: '%'
-#       secret:
-#         - MYSQL_ROOT_PASSWORD
-#     files:
-#       - config/mysql/production.cnf:/etc/mysql/my.cnf
-#       - db/production.sql:/docker-entrypoint-initdb.d/setup.sql
-#     directories:
-#       - data:/var/lib/mysql
-#   redis:
-#     image: valkey/valkey:8
-#     host: 192.168.0.2
-#     port: 6379
-#     directories:
-#       - data:/data
+accessories:
+  db:
+    image: postgres:16-alpine
+    host: 13.124.233.40
+    port: 5432
+    env:
+      clear:
+        POSTGRES_DB: tesy_production
+        POSTGRES_USER: tesy
+      secret:
+        - POSTGRES_PASSWORD
+    volumes:
+      - "/var/lib/postgresql/data:/var/lib/postgresql/data"
+
+  redis:
+    image: redis:7-alpine
+    host: 13.124.233.40
+    port: 6379
+    volumes:
+      - "/var/lib/redis/data:/data"

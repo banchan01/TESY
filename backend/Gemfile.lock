@@ -369,7 +369,7 @@ DEPENDENCIES
   debug
   dotenv-rails (~> 3.2)
   httparty (~> 0.24.2)
-  kamal
+  kamal (~> 2.0)
   pg (~> 1.1)
   puma (>= 5.0)
   rack-cors
