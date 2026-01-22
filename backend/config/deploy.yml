@@ -48,7 +48,7 @@ env:
     - GEMINI_KEY
   clear:
     RAILS_SERVE_STATIC_FILES: true
-    DATABASE_HOST: tesy-postgres
+    DATABASE_HOST: tesy-db
     REDIS_URL: redis://tesy-redis:6379/1
     SOLID_QUEUE_IN_PUMA: true
 
