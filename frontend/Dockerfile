@@ -22,6 +22,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # 80번 포트로 nginx가 http 요청 받음
 EXPOSE 80
+EXPOSE 443
 
 # nginx 켜두기
 CMD ["nginx", "-g", "daemon off;"]
