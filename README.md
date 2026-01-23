@@ -32,8 +32,6 @@ TESY consists of two main components.
 **1-2. Signup Verification**  
 - During signup, users receive a verification code via the bot.  
 - The signup button is activated once the verification is completed.
-예시 사진
-
 
 **1-3. Expression Correction**  
 - Users can mention `@TESY2_bot` with an unclear English sentence and use `/help` to request a correction.  
@@ -142,25 +140,25 @@ npm run dev
 
 ## Tech Stack
 
-### Backend
+Backend
 ![Ruby](https://img.shields.io/badge/Ruby-3.4.8-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
 ![Rails](https://img.shields.io/badge/Rails-8.1.2-CC0000?style=for-the-badge&logo=ruby-on-rails&logoColor=white)
 
-### Frontend
+Frontend
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.2.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2.2-764ABC?style=for-the-badge&logo=redux&logoColor=white)
 
-### Database
+Database
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
-### Deployment & Infra
+Deployment & Infra
 ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazonec2&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
-### AI & Bot
+AI & Bot
 ![Gemini AI](https://img.shields.io/badge/Gemini_AI-2.5_Flash-8E75C2?style=for-the-badge&logo=google-gemini&logoColor=white)
 ![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 
