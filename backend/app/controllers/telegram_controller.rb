@@ -25,6 +25,27 @@ class TelegramController < ApplicationController
         # 회원가입 코드 제출
         elsif params[:message] && params[:message][:text].to_s.start_with?("/code")
             handle_auth_verification(params[:message])
+
+        # 사용법 설명
+        elsif params[:message] && params[:message][:text].to_s.start_with?("/start")
+            chat_id = params[:message][:chat][:id]
+            send_telegram_message(
+                chat_id,
+                    "👋 Hi! I'm TESY.\n\n💬How to use\n\n" \
+                    "1️⃣ Type @TESY2_bot\n" \
+                    "2️⃣ Enter the English you're unsure about\n" \
+                    "3️⃣ Add /help to get a better expression\n" \
+                    "4️⃣ Tap the suggestion to send it\n" \
+                    "5️⃣ Visit our website to review your corrections: https://tesybot.site/\n\n" \
+                    "📝Example\n" \
+                    "@TESY2_bot I very enjoyed talking with you yesterday /help\n\n" \
+                    "👉How to register(Website)\n\n" \
+                    "1️⃣ Click Sign Up\n" \
+                    "2️⃣ Fill in the form and tap Request Auth Code\n" \
+                    "3️⃣ Copy the auth code and send it to this bot\n" \
+                    "4️⃣ After receiving the confirmation message, click Sign Up to finish\n" \
+                    "🎉Welcome!🎉" \
+            )
         end
 
         head :ok
