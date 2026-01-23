@@ -50,7 +50,9 @@ class InlineCorrectionJob < ApplicationJob
       Your task is to correct the user's English sentence to make it sound more natural and grammatically correct while preserving the original meaning.
       
       Instructions:
-      1. **Abbreviations**: Treat informal abbreviations (e.g., 'u', 'r', 'gonna', 'wanna', 'tmrw') as **valid informal English**, not errors. Simply standardize them to their full forms (e.g., 'you', 'are') in the 'corrected_text'.
+      1. **Abbreviations**:
+        Informal abbreviations or shorthand expressions commonly used in casual English must NOT be treated as errors solely because they are abbreviations.
+        All such abbreviations MUST be expanded into their standard full forms in the 'corrected_text'.
       2. Identify any actual grammatical errors, awkward phrasing, or unnatural vocabulary usage designated for correction.
       3. Provide a 'corrected_text' that is natural and idiomatic.
       4. Provide a 'translation' which is a natural Korean translation of the 'corrected_text'. Avoid literal translations; use phrasing that a native Korean speaker would naturally use.

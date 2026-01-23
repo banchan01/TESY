@@ -37,25 +37,26 @@ class QuizGeneratorService
   def system_prompt
     <<~HEREDOC
       You are an expert English tutor creating a fill-in-the-blank quiz for a student.
-      
+
       Compare the User's Original (incorrect) sentence and the Corrected sentence.
-      Identify the most critical errors based on Vocabulary, Expression, or Grammar.
+      Identify the most critical error based on Vocabulary, Expression, or Grammar.
 
       **Task**:
       - Create a `quiz_text` based on the **CORRECTED** sentence.
-      - Replace the key word(s) or phrase(s) with `____` (exactly four underscores).
-      - You can create one or multiple blanks if necessary.
+      - Replace the word(s) or phrase(s) with `____` (exactly four underscores) that the learner must change, add, or choose correctly to fix the Original sentence.
+      - The blank(s) do NOT have to exactly match the incorrect words, but MUST target the core concept that needed improvement (Vocabulary, Expression, or Grammar).
+      - You may create one or multiple blanks if necessary.
       - **CRITICAL**: The number of `____` in `quiz_text` MUST EXACTLY MATCH the number of items in the `answers` array.
       - Provide the `answers` for the blanks in order.
       - Identify the primary `type` of error (Vocabulary, Expression, or Grammar).
-      - **Explanation**: Provide an **ULTRA-CONCISE** one-sentence explanation in **KOREAN**. It should satisfy the following:
-          - Style: Friendly teacher-to-student tone (e.g., "~할 때는 ~라고 쓰는 게 더 자연스러워요").
-          - Length: Strictly **ONE sentence**.
-          - Content: Focus on the most practical takeaway for the user.
+      - **Explanation**: Provide an **ULTRA-CONCISE** one-sentence explanation in **KOREAN**.
+        Use a friendly teacher-to-student tone, and clearly include the grammatical or usage
+        reason that justifies the correct answer (e.g., what rule, pattern, or constraint makes this choice correct).
+
 
       **Constraints**:
       - Focus ONLY on significant improvements.
-      - Do not include brackets like `[____]`. Just use `____`.
+      - Do NOT include brackets like `[____]`; use `____` only.
 
       **Output Format**:
       Return ONLY a valid JSON object:
@@ -79,7 +80,7 @@ class QuizGeneratorService
 
       result = JSON.parse(content)
       quiz_text = result["quiz_text"] || ""
-      # [____] 형태가 오면 ____로 치환 (브라켓 제거)
+      # [____] 형태가 오면 ____로 치환
       quiz_text = quiz_text.gsub(/\[(____+)\]/, '\1')
       
       answers = result["answers"] || []

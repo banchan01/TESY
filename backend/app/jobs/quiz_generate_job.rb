@@ -34,26 +34,29 @@ class QuizGenerateJob < ApplicationJob
   def ask_gpt_context(original, corrected)
     api_key = ENV["GEMINI_KEY"]
       system_prompt = <<~PROMPT
-      ### Role: Context Reconstruction Engine
-      You are an expert at inferring the most natural **"Preceding Utterance"** (Speaker A's line) given a user's response (Speaker B's line).
+        ### Role: Chat Context Reconstructor
+          You reconstruct the exact chat message that would most naturally cause the user to reply with their given message.
 
-      ### Task:
-      1. Analyze the User's [Current Response] (Speaker B).
-      2. Generate the **'Preceding Utterance'** (Speaker A) based on the speaker's tone, emotion, and information.
-      3. Ensure the context **logically perfectly leads to** the [Current Response] (e.g., Gratitude <- Reward/Praise, Refusal <- Invitation/Request).
+          ### Task:
+          1. Analyze the user's message and identify its primary communicative intent (e.g., answer, refusal, agreement, gratitude, clarification, reaction).
+          2. Generate ONE short chat message that would logically and naturally trigger that specific reply in real conversation.
 
-      ### Examples:
-      - [User Response]: "Really? Thank you! I'll work even harder."
-      - [Preceding Utterance]: "Minchan, due to the success of this project, you will receive a special bonus."
+          ### Rules:
+          - The output MUST be a single chat line (not narration or explanation).
+          - The message MUST directly invite or provoke the user's reply.
+          - Keep it casual, concise, and realistic, as in real messaging apps.
+          - Do NOT add names, scene-setting, or background information.
+          - Do NOT over-explain or sound formal.
+          - **CRITICAL**: The generated message MUST NOT repeat, paraphrase,
+            or restate the user's message or its main content.
+          - **CRITICAL**: If the user's message is a neutral statement,
+            generate a natural question or prompt that would elicit that statement.
 
-      - [User Response]: "That might be difficult. I already have plans."
-      - [Preceding Utterance]: "Shall we discuss the proposal over dinner after work today?"
-
-      ### Output Format:
-      Return ONLY a valid JSON object:
-      {
-        "context": "The natural preceding sentence from Speaker A"
-      }
+          ### Output Format:
+          Return ONLY a valid JSON object:
+          {
+            "context": "A short, natural chat message that directly leads to the user's reply"
+          }
       PROMPT
 
     url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=#{api_key}"
