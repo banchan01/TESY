@@ -3,10 +3,8 @@
 `TESY` is an AI English chatting assistant built to help users express themselves more clearly on Telegram when English expressions don’t come to mind.  
 Instead of repeatedly checking translators or LLMs, `TESY` provides natural expression suggestions directly within Telegram, along with a web service for reviewing and learning from past mistakes.
 
----
-
 ### 🧩 Telegram Bot Example
-Users can ask TESY to improve unclear English expressions directly in Telegram.
+Users can ask TESY to improve unclear English expressions directly in Telegram.<br>
 <br>
 <a id="telegram-bot-example"></a>
 <img width="754" height="349" alt="Telegram Bot Example" src="https://github.com/user-attachments/assets/d5d90480-bcd0-4706-949e-cfe5ff254d57" />
@@ -31,6 +29,7 @@ TESY consists of two main features.
 - Users can start the bot with the `/start` command to view basic usage instructions.<br>
 <br>
 <img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" /><br>
+<br>
 
 **1-2. Signup Verification**  
 - During signup, users receive a verification code via the bot.  
@@ -57,10 +56,11 @@ TESY consists of two main features.
 - This allows users to actively review and learn from their past mistakes.
 - 👉 See the example here: [Quiz Example](#-quiz-example)
 
-
+---
 # Architecture 
 그림 넣을거임..
 
+---
 # Installation 
 
 ## ⚙️ Environment Setup
@@ -149,8 +149,9 @@ Frontend Development Server
 cd frontend
 npm run dev
 ```
+---
 
-## Tech Stack
+# Tech Stack
 
 Backend <br>
 ![Ruby](https://img.shields.io/badge/Ruby-3.4.8-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
@@ -174,9 +175,12 @@ AI & Bot<br>
 ![Gemini AI](https://img.shields.io/badge/Gemini_AI-2.5_Flash-8E75C2?style=for-the-badge&logo=google-gemini&logoColor=white)
 ![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 
+---
 
 ## Documentation 
 api 문서
+
+---
 
 ## License
 MIT License
