@@ -14,7 +14,7 @@ Users can ask TESY to improve unclear English expressions directly in Telegram.
 
 ### 🎯 Quiz Example
 TESY turns corrected sentences into fill-in-the-blank quizzes so users can actively learn from their mistakes.
-
+<a id="quiz-example"></a>
 <img width="715" height="656" alt="Quiz Example" src="https://github.com/user-attachments/assets/b3aabdea-9720-4428-98d7-387a0eb86b2a" />
 
 ---
@@ -52,6 +52,7 @@ TESY consists of two main features.
 **2-1. Quiz-Based Learning**  
 - TESY provides fill-in-the-blank quizzes based on corrected sentences from the Telegram bot.  
 - This allows users to actively review and learn from their past mistakes.
+- 👉 See the example here: [Quiz Example](#-quiz-example)
 
 
 # Architecture 
