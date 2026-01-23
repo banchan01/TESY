@@ -27,7 +27,7 @@ TESY consists of two main features.
 
 **1-1. Getting Started**  
 - Users can start the bot with the `/start` command to view basic usage instructions.
-<img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" />
+<img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" /><br>
 
 **1-2. Signup Verification**  
 - During signup, users receive a verification code via the bot.  
@@ -37,7 +37,7 @@ TESY consists of two main features.
 |---------------|--------------|
 | <img width="435" alt="회원가입전" src="https://github.com/user-attachments/assets/c47c5389-6f84-48d3-a586-8989970eca0e" /> | <img width="432" alt="회원가입후" src="https://github.com/user-attachments/assets/0cb0ba9f-57d4-4857-ad61-4587b86c8bb4" /> |
 
-
+<br>
 
 **1-3. Expression Correction**  
 - Users can mention `@TESY2_bot` with an unclear English sentence and use `/help` to request a correction.  
@@ -149,25 +149,25 @@ npm run dev
 
 ## Tech Stack
 
-Backend
+Backend <br>
 ![Ruby](https://img.shields.io/badge/Ruby-3.4.8-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
 ![Rails](https://img.shields.io/badge/Rails-8.1.2-CC0000?style=for-the-badge&logo=ruby-on-rails&logoColor=white)
 
-Frontend
+Frontend<br>
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.2.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2.2-764ABC?style=for-the-badge&logo=redux&logoColor=white)
 
-Database
+Database<br>
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
-Deployment & Infra
+Deployment & Infra<br>
 ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazonec2&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
-AI & Bot
+AI & Bot<br>
 ![Gemini AI](https://img.shields.io/badge/Gemini_AI-2.5_Flash-8E75C2?style=for-the-badge&logo=google-gemini&logoColor=white)
 ![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 
