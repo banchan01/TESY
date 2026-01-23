@@ -23,14 +23,18 @@ TESY turns corrected sentences into fill-in-the-blank quizzes so users can activ
 
 TESY consists of two main components.
 
-### 1. Telegram Bot
+### 1.🤖Telegram Bot
 
 **1-1. Getting Started**  
 - Users can start the bot with the `/start` command to view basic usage instructions.
+예시
+<img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" />
 
 **1-2. Signup Verification**  
 - During signup, users receive a verification code via the bot.  
 - The signup button is activated once the verification is completed.
+예시 사진
+
 
 **1-3. Expression Correction**  
 - Users can mention `@TESY2_bot` with an unclear English sentence and use `/help` to request a correction.  
@@ -38,7 +42,7 @@ TESY consists of two main components.
 
 ---
 
-### 2. Website
+### 2.🕸️Website
 
 **2-1. Quiz-Based Learning**  
 - TESY provides fill-in-the-blank quizzes based on corrected sentences from the Telegram bot.  
@@ -49,7 +53,6 @@ TESY consists of two main components.
 그림 넣을거임..
 
 ## Installation 
-적어야지..
 
 ## Documentation 
 api 문서
