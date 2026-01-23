@@ -58,8 +58,14 @@ TESY consists of two main features.
 
 ---
 # Architecture 
-그림 넣을거임..
 
+<img width="2202" height="728" alt="아키텍쳐" src="https://github.com/user-attachments/assets/f854d30a-5f75-4a87-8b81-be75ed462e70" />
+
+- The service is deployed on a single `AWS EC2` instance including `docker containers`.
+- `Nginx` runs inside the frontend container and serves as the unified entry point for all external traffic.
+  -  `/` → Serves the React SPA (static files)
+  -  `/api` → Proxies requests to the Rails backend container
+- All external traffic enters the system via **HTTPS**, with HTTP automatically redirected to HTTPS.
 ---
 # Installation 
 
@@ -174,11 +180,6 @@ Deployment & Infra<br>
 AI & Bot<br>
 ![Gemini AI](https://img.shields.io/badge/Gemini_AI-2.5_Flash-8E75C2?style=for-the-badge&logo=google-gemini&logoColor=white)
 ![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
-
----
-
-## Documentation 
-api 문서
 
 ---
 
