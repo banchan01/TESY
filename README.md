@@ -7,7 +7,7 @@ Instead of repeatedly checking translators or LLMs, `TESY` provides natural expr
 
 ### 🧩 Telegram Bot Example
 Users can ask TESY to improve unclear English expressions directly in Telegram.
-
+<a id="telegram-bot-example"></a>
 <img width="754" height="349" alt="Telegram Bot Example" src="https://github.com/user-attachments/assets/d5d90480-bcd0-4706-949e-cfe5ff254d57" />
 
 ---
@@ -21,7 +21,7 @@ TESY turns corrected sentences into fill-in-the-blank quizzes so users can activ
 
 # Features
 
-TESY consists of two main components.
+TESY consists of two main features.
 
 ### 🤖 Telegram Bot
 
@@ -33,9 +33,17 @@ TESY consists of two main components.
 - During signup, users receive a verification code via the bot.  
 - The signup button is activated once the verification is completed.
 
+| Before Signup | After Signup |
+|---------------|--------------|
+| <img width="435" alt="회원가입전" src="https://github.com/user-attachments/assets/c47c5389-6f84-48d3-a586-8989970eca0e" /> | <img width="432" alt="회원가입후" src="https://github.com/user-attachments/assets/0cb0ba9f-57d4-4857-ad61-4587b86c8bb4" /> |
+
+
+
 **1-3. Expression Correction**  
 - Users can mention `@TESY2_bot` with an unclear English sentence and use `/help` to request a correction.  
-- TESY suggests a more natural expression, which can be sent directly to the chat by tapping the popup.
+- TESY suggests a more natural expression, which can be sent directly to the chat by tapping the popup.  
+- 👉 See the example here: [Telegram Bot Example](#-telegram-bot-example)
+
 
 ---
 
