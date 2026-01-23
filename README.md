@@ -29,6 +29,7 @@ TESY consists of two main features.
 
 **1-1. Getting Started**  
 - Users can start the bot with the `/start` command to view basic usage instructions.<br>
+<br>
 <img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" /><br>
 
 **1-2. Signup Verification**  
