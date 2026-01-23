@@ -1,7 +1,7 @@
 # TESY
 
 `TESY` is an AI English chatting assistant built to help users express themselves more clearly on Telegram when English expressions don’t come to mind.  
-Instead of repeatedly checking translators or LLMs, `TESY` provides natural expression suggestions directly within Telegram, along with a web service for reviewing and learning from past mistakes.
+Instead of repeatedly checking translators or LLMs, `TESY` provides natural expression suggestions directly within [Telegram](https://t.me/TESY2_bot), along with a [web service](https://tesybot.site/) for reviewing and learning from past mistakes.
 
 ### 🧩 Telegram Bot Example
 Users can ask TESY to improve unclear English expressions directly in Telegram.<br>
