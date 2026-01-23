@@ -53,7 +53,30 @@ TESY consists of two main components.
 그림 넣을거임..
 
 ## Installation 
+This project can be set up either **Locally** (for development) or using **Docker** (for testing/deployment).
 
+## 🏗️ Prerequisites
+- **Ruby**: `3.4.x`
+- **Node.js**: `20.x` or higher
+- **PostgreSQL**: `16` or higher (Running on port `5432`)
+
+---
+
+## ⚙️ 1. Environment Setup
+Create a [.env](cci:7://file:///c:/Users/kimmc/Desktop/project/TESY/.env:0:0-0:0) file in the root directory and fill in your credentials.
+> [!IMPORTANT]
+> To avoid environment conflicts, always use `127.0.0.1` for local setup.
+
+```properties
+# Database (Local Postgres)
+DATABASE_HOST=127.0.0.1
+DATABASE_USERNAME=postgres  # Your local postgres username
+DATABASE_PASSWORD=your_password
+
+# API Keys
+TELEGRAM_BOT_TOKEN=your_token
+GPT_KEY=your_key
+GEMINI_KEY=your_key
 ## Documentation 
 api 문서
 
