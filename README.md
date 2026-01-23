@@ -6,11 +6,11 @@ Instead of repeatedly checking translators or LLMs, `TESY` provides natural expr
 ---
 
 ### 🧩 Telegram Bot Example
-Users can ask TESY to improve unclear English expressions directly in Telegram.<br>
+Users can ask TESY to improve unclear English expressions directly in Telegram.
 <br>
 <a id="telegram-bot-example"></a>
 <img width="754" height="349" alt="Telegram Bot Example" src="https://github.com/user-attachments/assets/d5d90480-bcd0-4706-949e-cfe5ff254d57" />
-
+<br>
 ---
 
 ### 🎯 Quiz Example
