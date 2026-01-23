@@ -6,14 +6,16 @@ Instead of repeatedly checking translators or LLMs, `TESY` provides natural expr
 ---
 
 ### 🧩 Telegram Bot Example
-Users can ask TESY to improve unclear English expressions directly in Telegram.
+Users can ask TESY to improve unclear English expressions directly in Telegram.<br>
+<br>
 <a id="telegram-bot-example"></a>
 <img width="754" height="349" alt="Telegram Bot Example" src="https://github.com/user-attachments/assets/d5d90480-bcd0-4706-949e-cfe5ff254d57" />
 
 ---
 
 ### 🎯 Quiz Example
-TESY turns corrected sentences into fill-in-the-blank quizzes so users can actively learn from their mistakes.
+TESY turns corrected sentences into fill-in-the-blank quizzes so users can actively learn from their mistakes.<br>
+<br>
 <a id="quiz-example"></a>
 <img width="715" height="656" alt="Quiz Example" src="https://github.com/user-attachments/assets/b3aabdea-9720-4428-98d7-387a0eb86b2a" />
 
@@ -26,12 +28,12 @@ TESY consists of two main features.
 ### 🤖 Telegram Bot
 
 **1-1. Getting Started**  
-- Users can start the bot with the `/start` command to view basic usage instructions.
+- Users can start the bot with the `/start` command to view basic usage instructions.<br>
 <img width="749" height="473" alt="image" src="https://github.com/user-attachments/assets/968b5ff9-16b0-4314-aeca-09797befdc51" /><br>
 
 **1-2. Signup Verification**  
 - During signup, users receive a verification code via the bot.  
-- The signup button is activated once the verification is completed.
+- The signup button is activated once the verification is completed.<br>
 
 | Before Signup | After Signup |
 |---------------|--------------|
